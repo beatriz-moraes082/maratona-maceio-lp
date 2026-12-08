@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maratona de Maceió 2027</title>
+<meta name="claude:search" content="Landing page da Maratona de Maceió 2027 em estilo editorial: abertura escura com foto da chegada, passagem que acende palavra por palavra, seletor 21K/42K, experiência, prova social, FAQ e vitrine final com contagem regressiva.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ID visual da Maratona de Maceió 2027 (cores medidas na logo) */
+  --marinho:#023C66;
+  --teal:#2B8689;
+  --areia:#D4C0AD;
+  --terracota:#B65D3D;
+  --petroleo:#014A59;
+  --dark:#023C66;
+  --ivory:#f8f4ee;
+  --sand:#efe5da;
+  --ink:#0b2b3a;
+  --ink-75:rgba(11,43,58,.75);
+  --rev-75:rgba(248,244,238,.78);
+  --rule:rgba(11,43,58,.12);
+  --sol:var(--terracota);   /* botões */
+  --sol-h:#a04f31;
+  --hl:#e0906d;             /* destaque claro sobre o marinho */
+  --gx:max(24px, env(safe-area-inset-left));
+  --gxr:max(24px, env(safe-area-inset-right));
+  --disp:Outfit, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --body:Figtree, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font:500 17px/1.45 var(--body);-webkit-font-smoothing:antialiased}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1076px;margin:0 auto;padding-left:var(--gx);padding-right:var(--gxr)}
+.disp{font-family:var(--disp);font-weight:800;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 14px/1 var(--disp)}
+.eyebrow::before{content:"";width:26px;height:11px;background:linear-gradient(var(--teal) 0 2px,transparent 2px 3px,var(--areia) 3px 5px,transparent 5px 6px,var(--terracota) 6px 8px,transparent 8px 9px,var(--petroleo) 9px 11px)}
+.raias{display:block;width:100%;height:70px}
+.raias path{fill:none;stroke-width:6;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.h-decl{font:800 clamp(44px,6.7vw,96px)/.95 var(--disp);letter-spacing:-.01em}
+.h-feat{font:800 clamp(30px,3.1vw,44px)/1.02 var(--disp)}
+.support{font:700 clamp(18px,1.5vw,21px)/1.2 var(--disp)}
+
+/* cápsulas */
+.btn{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 28px;border-radius:40px;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;border:0;transition:background-color .2s cubic-bezier(.23,1,.32,1),transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-sol{background:var(--sol);color:#fff}
+.btn-sol:hover{background:var(--sol-h)}
+.btn-sand{background:var(--sand);color:var(--ink);padding:0 22px 0 28px}
+.btn-sand:hover{background:#ebe6c4}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(253,251,238,.25)}
+.arrow{width:12px;height:12px}
+
+/* faixa institucional */
+.strip{background:transparent;color:var(--rev-75);display:flex;align-items:center;justify-content:center;gap:16px;max-width:1240px;margin:0 auto;padding:32px var(--gxr) 8px var(--gx);font:600 13px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.strip-bg{position:absolute;top:0;left:0;right:0;z-index:5}
+.strip img{width:auto;height:48px}
+.strip span{display:none}
+@media (max-width:600px){.strip img{height:40px}}
+.hero .yr{display:block;color:var(--hl)}
+
+/* 1. abertura */
+.hero{background:radial-gradient(70% 45% at 50% 62%,rgba(43,134,137,.38),transparent 70%),linear-gradient(180deg,#012a4a 0%,#023C66 40%,#014A59 100%);color:var(--ivory);text-align:center;padding:130px 0 0;overflow:hidden}
+.hero h1{font:800 clamp(52px,9vw,150px)/.88 var(--disp);letter-spacing:-.015em;max-width:1100px;margin:0 auto}
+.hero h1 span{display:block}
+.hero .support{color:var(--rev-75);max-width:600px;margin:28px auto 0;line-height:1.15}
+.hero .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:36px}
+.stage{position:relative;max-width:1150px;margin:48px auto 0;padding:0 var(--gx) 0 var(--gxr)}
+.stage .halo{position:absolute;inset:6% 10% -10%;filter:blur(48px);opacity:.35;transform:scale(1.06);-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
+.frame{position:relative;border-radius:24px 24px 0 0;overflow:hidden;aspect-ratio:16/8.2}
+.frame img{object-position:50% 32%;filter:grayscale(1) contrast(1.08);transition:filter 1.4s ease}
+.frame.on img{filter:grayscale(0) contrast(1)}
+.halo img{filter:grayscale(1);transition:filter 1.4s ease}
+.stage.on .halo img{filter:none}
+.cap{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;height:66px;padding:8px 8px 8px 24px;background:rgba(0,0,0,.28);border:1px solid rgba(250,250,250,.2);border-radius:48px;backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);color:#fff;font:500 16px/1.18 var(--body);white-space:nowrap}
+.cap i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sol);color:var(--dark);font-style:normal;font-weight:700}
+
+/* 2. passagem que acende */
+.read{background:radial-gradient(60% 50% at 85% 20%,rgba(43,134,137,.22),transparent 70%),linear-gradient(180deg,#014A59 0%,#023C66 100%);color:var(--ivory);padding:80px 0 72px}
+.read p{font:800 clamp(36px,6.6vw,96px)/.96 var(--disp);text-align:center;max-width:1076px;margin:0 auto}
+.read .w{color:#3e4b4e;transition:color .35s ease}
+.read .w.lit{color:var(--ivory)}
+.read .w{color:#2f5677}
+.read .w.hl.lit{color:var(--hl)}
+.read .raias{margin-top:56px}
+
+/* 3. distância (folha marfim) */
+.sheet{background:var(--dark)}
+.sheet-in{background:var(--ivory);border-radius:12px 12px 0 0;padding:72px 0;overflow:hidden}
+.pick{display:grid;grid-template-columns:400px 1fr;gap:64px;align-items:center}
+.pick .h-feat{margin:16px 0 18px}
+.pick p.lead{color:var(--ink-75);max-width:360px}
+.tabs{display:inline-flex;background:var(--sand);border-radius:40px;padding:5px;margin:32px 0 8px}
+.tab{border:0;background:none;height:50px;padding:0 24px;border-radius:40px;font:700 16px var(--disp);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--dist,var(--terracota));color:#fff}
+.pick{--dist:var(--terracota)}
+.pick[data-dist="42"]{--dist:var(--marinho)}
+.rows{margin:20px 0 32px}
+.row{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--rule)}
+.row:first-child{border-top:2px solid var(--dist)}
+.row dt{color:var(--ink-75);font-size:15px}
+.row dd{font-weight:600}
+.pick-art{position:relative;height:620px;margin-right:calc(-1 * (100vw - 1076px) / 2 - 24px)}
+.pick-art figure{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px -10px rgba(0,0,0,.18);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.4,1)}
+.pick-art .a{left:0;top:0;width:58%;height:100%}
+.pick-art .b{left:52%;top:90px;width:44%;height:76%}
+.pick-art .off{opacity:0;transform:translateY(18px) scale(.98)}
+.pick-art .lab{position:absolute;left:14px;bottom:14px;background:var(--ivory);border-radius:40px;padding:8px 14px;font:700 13px var(--disp)}
+
+/* 4. experiência */
+.xp{padding:24px 0 72px}
+.xp .top{max-width:720px}
+.xp .top p{color:var(--ink-75);margin-top:20px;max-width:560px;font-size:18px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px;align-items:start}
+.trio article:nth-child(2){margin-top:40px}
+.trio article:nth-child(3){margin-top:24px}
+.trio .ph{border-radius:24px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.trio h3{font:800 26px/1.05 var(--disp);margin:22px 0 10px}
+.trio p{color:var(--ink-75);font-size:16px;line-height:1.5}
+.mute{position:absolute;right:12px;bottom:12px;border:0;cursor:pointer;background:rgba(0,0,0,.35);backdrop-filter:blur(12px);color:#fff;border-radius:40px;padding:9px 14px;font:600 13px var(--body)}
+
+/* 5. prova + FAQ (areia) */
+.sand{background:var(--sand);padding:72px 0}
+.proof{text-align:center}
+.proof .support{color:rgba(12,21,23,.5);max-width:560px;margin:22px auto 0}
+.panel{max-width:600px;margin:40px auto 0;background:var(--ivory);border-radius:24px;box-shadow:0 4px 18.6px rgba(0,0,0,.17);text-align:left;overflow:hidden}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 32px;position:relative}
+.prow+.prow::before{content:"";position:absolute;left:32px;right:32px;top:0;height:1px;background:var(--rule)}
+.prow b{display:block;font:700 17px/1.3 var(--disp)}
+.prow span{display:block;color:var(--ink-75);font-size:15px;margin-top:3px}
+.prow .n{font:800 34px/1 var(--disp);color:var(--teal);flex:none}
+.quote{max-width:720px;margin:44px auto 0}
+.quote blockquote{font:700 clamp(22px,2.4vw,30px)/1.22 var(--disp);min-height:3.7em}
+.quote cite{display:block;margin-top:14px;font-style:normal;color:var(--ink-75);font-size:15px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(12,21,23,.22);cursor:pointer;padding:0;transition:width .25s,background .25s}
+.dots button[aria-current="true"]{width:28px;border-radius:8px;background:var(--sol)}
+
+.faq{margin-top:80px}
+.faq .h-feat{margin:16px 0 0}
+.faq .list{margin-top:32px;display:grid;gap:12px}
+.q{background:var(--ivory);border-radius:40px;padding:0 22px 0 28px}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;border:0;background:none;cursor:pointer;text-align:left;font:700 17px/1.4 var(--disp)}
+.q button svg{width:14px;height:14px;flex:none;transition:transform .2s}
+.q[data-open] button svg{transform:rotate(180deg)}
+.q .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .14s cubic-bezier(.2,.8,.4,1)}
+.q[data-open] .ans{grid-template-rows:1fr}
+.q .ans>div{overflow:hidden}
+.q .ans p{padding:0 0 22px;color:rgba(12,21,23,.85);font-weight:400;line-height:1.5;max-width:60ch}
+
+/* 6. vitrine final */
+.exhibit{background:radial-gradient(55% 40% at 50% 30%,rgba(43,134,137,.35),transparent 70%),radial-gradient(50% 40% at 50% 100%,rgba(182,93,61,.22),transparent 70%),linear-gradient(180deg,#023C66 0%,#012a4a 100%);color:var(--ivory);text-align:center;padding:72px 0 80px;overflow:hidden}
+.exhibit .line{font:800 clamp(46px,9.4vw,136px)/.95 var(--disp);letter-spacing:-.015em}
+.cards{position:relative;height:340px;margin:40px auto;max-width:900px}
+.card{position:absolute;top:20px;left:50%;width:300px;height:300px;margin-left:-150px;border-radius:24px;overflow:hidden;background:#f5f5f5;box-shadow:0 10px 40px rgba(0,0,0,.1),0 20px 60px -10px rgba(0,0,0,.1);transition:transform .6s cubic-bezier(.2,.8,.4,1),opacity .6s,filter .6s;cursor:pointer;border:0;padding:0}
+.card[data-pos="0"]{transform:translateX(0) scale(1);z-index:3}
+.card[data-pos="-1"]{transform:translateX(-190px) scale(.67);z-index:1;filter:brightness(.55)}
+.card[data-pos="1"]{transform:translateX(190px) scale(.67);z-index:1;filter:brightness(.55)}
+.exhibit .name{color:var(--hl);min-height:1em}
+.final{margin-top:40px}
+.final .support{color:var(--rev-75);max-width:528px;margin:0 auto}
+.count{display:flex;justify-content:center;gap:10px;margin:28px 0 36px}
+.count div{min-width:92px;padding:16px 8px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(253,251,238,.14)}
+.count b{display:block;font:800 40px/1 var(--disp)}
+.count span{display:block;margin-top:6px;font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--rev-75)}
+.final .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.credit{background:#012a4a;color:var(--rev-75);border-top:.5px solid rgba(253,251,238,.25);text-align:center;padding:22px var(--gx) 110px;font:400 12px/1.4 var(--body);letter-spacing:-.02em;text-transform:uppercase}
+.credit a{text-underline-offset:3px}
+
+/* navegador de capítulos */
+.dock{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,120%);z-index:40;display:flex;align-items:center;padding:0;border-radius:9999px;transition:transform .35s cubic-bezier(.2,.8,.4,1)}
+.dock.show{transform:translate(-50%,0)}
+.dock .chap{display:flex;align-items:center;gap:8px;font:600 14px var(--body);white-space:nowrap}
+.dock .chap i{width:7px;height:7px;border-radius:50%;background:rgba(253,251,238,.35)}
+.dock .chap i.cur{background:var(--hl)}
+.dock .btn{height:54px;padding:0 30px;font-size:16px;box-shadow:0 10px 30px -8px rgba(2,30,50,.45)}
+
+
+/* ---------- animações ---------- */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+.cap{text-decoration:none;transition:background .2s,transform .2s}
+.cap:hover{background:rgba(0,0,0,.4);transform:translateX(-50%) scale(1.04)}
+.cap i{transition:transform .25s var(--ease)}
+.cap:hover i{transform:translateX(3px)}
+.btn:active{transform:scale(.97)}
+.btn .arrow{transition:transform .25s var(--ease)}
+.btn:hover .arrow{transform:translateX(4px)}
+.trio .ph img,.trio .ph video{transition:transform .9s var(--ease)}
+.trio article:hover .ph img,.trio article:hover .ph video{transform:scale(1.05)}
+
+/* entrada da abertura */
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(80px) scale(.96)}to{opacity:1;transform:none}}
+.hero h1 span{overflow:hidden;padding-bottom:.06em}
+.hero h1 span b{display:inline-block;white-space:nowrap;font-weight:inherit;animation:lineUp 1s var(--ease) both}
+.hero h1 span:nth-child(2) b{animation-delay:.12s}
+.hero .support{animation:up .9s .35s var(--ease) both}
+.hero .acts{animation:up .9s .5s var(--ease) both}
+.stage{animation:rise 1.2s .55s var(--ease) both}
+.strip{animation:up .8s var(--ease) both}
+
+/* revelar ao rolar */
+.js [data-r]{opacity:0;transform:translateY(32px);filter:blur(6px);transition:opacity .8s var(--ease),transform .9s var(--ease),filter .8s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.js [data-r].in{opacity:1;transform:none;filter:none}
+
+/* raias desenhando */
+.js .raias{clip-path:inset(0 100% 0 0);transition:clip-path 1.8s var(--ease)}
+.js .raias.in{clip-path:inset(0 0 0 0)}
+
+/* troca de distância */
+.rows dd{transition:opacity .25s,transform .25s var(--ease)}
+.rows.swap dd{opacity:0;transform:translateX(-8px)}
+
+@media (prefers-reduced-motion:reduce){
+  .hero h1 span b,.hero .support,.hero .acts,.stage,.strip{animation:none}
+  .js [data-r]{opacity:1;transform:none;filter:none}
+  .js .raias{clip-path:none}
+}
+
+@media (max-width:1100px){.pick-art{margin-right:0}}
+@media (max-width:900px){
+  body{font-size:16px}
+  .hero{padding-top:104px}
+  .hero h1 span{display:inline}
+  .hero h1 span b{display:inline;animation:none}
+  .hero h1{animation:up 1s var(--ease) both}
+  .stage{margin-top:48px}
+  .frame{aspect-ratio:4/4.4}
+  .cap{bottom:20px;height:58px;font-size:15px}
+  .cap i{width:42px;height:42px}
+  .read{padding:56px 0 48px}
+  .sheet-in{padding:56px 0}
+  .pick{grid-template-columns:1fr;gap:40px}
+  .pick-art{height:440px;order:-1}
+  .xp{padding:8px 0 56px}
+  .trio{grid-template-columns:1fr;gap:40px;margin-top:44px}
+  .trio article:nth-child(n){margin-top:0}
+  .trio .ph{aspect-ratio:5/4}
+  .sand{padding:56px 0}
+  .faq{margin-top:64px}
+  .q{border-radius:28px}
+  .cards{height:290px}
+  .card{width:240px;height:240px;margin-left:-120px}
+  .card[data-pos="-1"]{transform:translateX(-120px) scale(.67)}
+  .card[data-pos="1"]{transform:translateX(120px) scale(.67)}
+  .count div{min-width:76px}
+  .dock{left:12px;right:12px;transform:translateY(130%)}
+  .dock.show{transform:translateY(0)}
+  .dock .chap{display:none}
+  .dock .btn{flex:1;justify-content:center;height:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .read .w{color:var(--ivory)}
+}
+</style>
+</head>
+<body>
+
+<div class="strip-bg"><div class="strip"><img src="fotos/mim-logo-branca.png" alt="Maratona de Maceió"><span>21K · 31 jul &nbsp;|&nbsp; 42K · 1º ago &nbsp;·&nbsp; 2027</span></div></div>
+
+<!-- 1. ABERTURA -->
+<header class="hero" id="inicio" data-chap="Início">
+  <div class="wrap">
+    <h1><span><b>Corra com o mar</b></span> <span><b>do seu lado.</b></span></h1>
+    <p class="support">21 ou 42 km pela orla de Maceió, com largada de madrugada. O 21K é no sábado, 31 de julho, e o 42K no domingo, 1º de agosto.</p>
+    <div class="acts">
+      <a class="btn btn-sol js-checkout" href="#">Garantir minha vaga</a>
+      <a class="btn btn-ghost" href="#distancia">Escolher distância</a>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="halo" aria-hidden="true"><img src="fotos/chegada-fita.jpg" alt=""></div>
+    <div class="frame" id="frame">
+      <img src="fotos/chegada-fita.jpg" alt="Corredor cruza a fita de chegada com os braços erguidos e o rosto emocionado">
+      <a class="cap js-checkout" href="#">Inscrições abertas <i aria-hidden="true">→</i></a>
+    </div>
+  </div>
+</header>
+
+
+<main>
+  <!-- 2. PASSAGEM -->
+  <section class="read" data-chap="Percurso" aria-label="O percurso">
+    <div class="wrap">
+      <p id="reading">São só 8 metros de elevação no percurso todo. A largada é de madrugada, antes do calor, e você corre <span class="hl">pela orla de Maceió.</span></p>
+    </div>
+    <svg class="raias" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </section>
+
+  <!-- 3. DISTÂNCIA -->
+  <div class="sheet">
+    <section class="sheet-in" id="distancia" data-chap="Distância">
+      <div class="wrap">
+        <div class="pick">
+          <div>
+            <span class="eyebrow">Sua distância</span>
+            <h2 class="h-feat">21K ou 42K?</h2>
+            <p class="lead">Escolha uma distância para ver a data, o horário da largada e o kit.</p>
+            <div class="tabs" role="tablist" aria-label="Distância">
+              <button class="tab" role="tab" aria-selected="true" data-d="21">21K · Meia</button>
+              <button class="tab" role="tab" aria-selected="false" data-d="42">42K · Maratona</button>
+            </div>
+            <dl class="rows" aria-live="polite">
+              <div class="row"><dt>Quando</dt><dd id="p-when">Sábado, 31 de julho de 2027</dd></div>
+              <div class="row"><dt>Largada</dt><dd id="p-start">04h30</dd></div>
+              <div class="row"><dt>Para quem</dt><dd id="p-who">Quem vai fazer a primeira meia ou quer baixar o tempo.</dd></div>
+              <div class="row"><dt>Kit</dt><dd>Chip, número e medalha finisher. O Kit Básico soma a camiseta; o Completo, camiseta, boné, meia e porta-número.</dd></div>
+            </dl>
+            <a class="btn btn-sol js-checkout" id="p-cta" href="#">Quero correr os 21K <svg class="arrow" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6.5 1 11.5 6l-5 5-1-1L8.8 6.7H.5V5.3h8.3L5.5 2z"/></svg></a>
+          </div>
+          <div class="pick-art">
+            <figure class="a" data-for="21"><img src="fotos/selfie-42k.jpg" alt="Duas corredoras fazem selfie na chegada" style="object-position:50% 35%"><span class="lab">Chegada dos 21K</span></figure>
+            <figure class="b" data-for="21"><img src="fotos/medalha.jpg" alt="Corredora com a medalha numa rua de Maceió" style="object-position:50% 40%"></figure>
+            <figure class="a off" data-for="42"><img src="fotos/chegada-fita.jpg" alt="Maratonista rompe a fita de chegada" style="object-position:50% 30%"><span class="lab">Chegada dos 42K</span></figure>
+            <figure class="b off" data-for="42"><img src="fotos/abraco-chegada.jpg" alt="Pai abraça o filho depois da prova" style="object-position:60% 62%"></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4. EXPERIÊNCIA -->
+  <section class="xp" data-chap="Experiência">
+    <div class="wrap">
+      <div class="top">
+        <span class="eyebrow">A experiência</span>
+        <h2 class="h-decl" style="margin-top:16px">Como é correr em Maceió</h2>
+        <p>Fotos e vídeo da última edição.</p>
+      </div>
+      <div class="trio">
+        <article>
+          <div class="ph"><img src="fotos/chegada-fita.jpg" alt="Corredor emocionado na chegada" style="object-position:50% 28%"></div>
+          <h3>Percurso plano</h3>
+          <p>São 8 m de elevação no total. Com a largada de madrugada, você corre na hora mais fresca do dia.</p>
+        </article>
+        <article>
+          <div class="ph"><img src="fotos/abraco-chegada.jpg" alt="Pai abraça o filho logo depois de cruzar a chegada" style="object-position:60% 62%"></div>
+          <h3>Torcida na chegada</h3>
+          <p>Família e amigos podem esperar você na linha de chegada. Um maratonista de Campina Grande (PB) escreveu na pesquisa: “o abraço que a cidade deu nos atletas”.</p>
+        </article>
+        <article>
+          <div class="ph">
+            <video id="showVid" src="fotos/show-pos-prova.mp4" poster="fotos/show-pos-prova.jpg" autoplay muted loop playsinline aria-label="Show ao vivo no pós-prova"></video>
+            <button class="mute" id="soundBtn" type="button">Ouvir o show</button>
+          </div>
+          <h3>Show no pós-prova</h3>
+          <p>Depois da chegada tem show ao vivo. Aperte o botão no vídeo para ouvir como foi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROVA + FAQ -->
+  <section class="sand" data-chap="Quem correu">
+    <div class="wrap">
+      <div class="proof">
+        <span class="eyebrow">Quem correu</span>
+        <h2 class="h-decl" style="margin-top:16px">Quem vem, quer voltar.</h2>
+        <p class="support">Pesquisa feita com os corredores da última edição.</p>
+        <div class="panel">
+          <div class="prow"><div><b>Nota de recomendação (NPS)</b><span>Em 1.211 respostas</span></div><span class="n">85</span></div>
+          <div class="prow"><div><b>Voltariam a correr</b><span>Disseram que vêm de novo</span></div><span class="n">93%</span></div>
+          <div class="prow"><div><b>Medalha finisher</b><span>Em todos os kits, nas duas distâncias</span></div><span class="n">✓</span></div>
+        </div>
+        <div class="quote">
+          <blockquote id="q-text">“Percurso maravilhoso, água gelada em todo o percurso, pós-prova animadíssimo.”</blockquote>
+          <cite id="q-who">21K · Recife, PE</cite>
+          <div class="dots" id="qdots" aria-label="Depoimentos"></div>
+        </div>
+      </div>
+
+      <div class="faq" id="duvidas">
+        <span class="eyebrow">Dúvidas</span>
+        <h2 class="h-feat">Antes de se inscrever</h2>
+        <div class="list">
+          <div class="q" data-open><button type="button" aria-expanded="true">O que vem no kit?<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 10.5 1.5 5l1-1L7 8.4 11.5 4l1 1z"/></svg></button><div class="ans"><div><p>Todos os kits têm chip, número de peito e a medalha finisher. O Kit Básico inclui a camiseta oficial. O Kit Completo traz camiseta, boné, meia e porta-número. Os valores aparecem no checkout.</p></div></div></div>
+          <div class="q"><button type="button" aria-expanded="false">Sou de fora de Alagoas. Vale a viagem?<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 10.5 1.5 5l1-1L7 8.4 11.5 4l1 1z"/></svg></button><div class="ans"><div><p>O 21K é no sábado e o 42K no domingo, então dá para chegar na sexta e emendar o fim de semana na cidade. A previsão para a época é de 27°C.</p></div></div></div>
+          <div class="q"><button type="button" aria-expanded="false">Tem outras distâncias?<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 10.5 1.5 5l1-1L7 8.4 11.5 4l1 1z"/></svg></button><div class="ans"><div><p>Sim. Além de 21K e 42K, todas as distâncias disponíveis aparecem no checkout da Ticket Sports.</p></div></div></div>
+          <div class="q"><button type="button" aria-expanded="false">Onde leio as regras da prova?<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M7 10.5 1.5 5l1-1L7 8.4 11.5 4l1 1z"/></svg></button><div class="ans"><div><p>Todas as regras estão no <a href="https://maratonademaceio.com.br/regulamento" target="_blank" rel="noopener">regulamento oficial</a>.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. VITRINE FINAL -->
+  <section class="exhibit" id="vaga" data-chap="Sua vaga">
+    <div class="wrap">
+      <p class="line">Em Maceió, você leva</p>
+      <div class="cards" id="cards">
+        <button class="card" type="button" data-i="0" aria-label="A medalha"><img src="fotos/medalha.jpg" alt="" style="object-position:50% 38%"></button>
+        <button class="card" type="button" data-i="1" aria-label="O abraço"><img src="fotos/abraco-chegada.jpg" alt="" style="object-position:58% 62%"></button>
+        <button class="card" type="button" data-i="2" aria-label="A festa"><img src="fotos/show-pos-prova.jpg" alt="" style="object-position:50% 45%"></button>
+      </div>
+      <p class="line name" id="exName" aria-live="polite">a medalha.</p>
+
+      <svg class="raias" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true" style="margin-top:32px"></svg>
+      <div class="final">
+        <p class="support">Quanto antes você se inscreve, mais semanas tem para treinar com calma. Faltam para a largada:</p>
+        <div class="count" aria-label="Contagem regressiva para a largada dos 21K">
+          <div><b data-u="d">--</b><span>dias</span></div>
+          <div><b data-u="h">--</b><span>horas</span></div>
+          <div><b data-u="m">--</b><span>min</span></div>
+        </div>
+        <div class="acts">
+          <a class="btn btn-sol js-checkout" href="#">Garantir minha vaga</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="credit">Maratona de Maceió 2027 · Novos passos, mesmo horizonte · Realização Done Sports · <a href="https://www.instagram.com/maceiomarathon/" target="_blank" rel="noopener">@maceiomarathon</a></footer>
+
+<nav class="dock" id="dock" aria-label="Navegação">
+  <a class="btn btn-sol js-checkout" href="#">Garantir sua vaga</a>
+</nav>
+
+<script>
+(function () {
+  var CHECKOUT_URL = "https://www.ticketsports.com.br/e/MARATONA-INTERNACIONAL-DE-MACEI%C3%93-2027-88060";
+  var LARGADA_21K = "2027-07-31T04:30:00-03:00";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  $$(".js-checkout").forEach(function (a) { a.href = CHECKOUT_URL; a.target = "_blank"; a.rel = "noopener"; });
+  // raias da logo (teal, areia, terracota, petróleo)
+  var RAIAS = ["#2B8689", "#D4C0AD", "#B65D3D", "#4a8fa3"];
+  $$(".raias").forEach(function (svg) {
+    var d = "M0 56 H420 C470 56 470 14 520 14 H560 C610 14 610 56 660 56 H700 C750 56 750 14 800 14 H840 C890 14 890 56 940 56 H1200";
+    svg.innerHTML = RAIAS.map(function (c, i) {
+      return '<path d="' + d + '" stroke="' + c + '" transform="translate(0,' + (i * 9 - 4) + ')"/>';
+    }).join("");
+  });
+
+  // foto da abertura ganha cor ao entrar na tela
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { $("#frame").classList.add("on"); $("#stage").classList.add("on"); } });
+  }, { threshold: .55 });
+  io.observe($("#frame"));
+
+  // passagem: palavra por palavra
+  var p = $("#reading");
+  (function split(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (t) {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+          var s = document.createElement("span");
+          s.className = "w" + (node.classList && node.classList.contains("hl") ? " hl" : "");
+          s.textContent = t; frag.appendChild(s);
+        });
+        node.replaceChild(frag, n);
+      } else if (n.nodeType === 1) { split(n); }
+    });
+  })(p);
+  var words = $$("#reading .w");
+  function readTick() {
+    var r = p.getBoundingClientRect(), vh = window.innerHeight;
+    var prog = reduce ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+    var n = Math.round(prog * words.length);
+    words.forEach(function (w, i) { w.classList.toggle("lit", i < n); });
+  }
+
+  // navegador de capítulos
+  var chaps = $$("[data-chap]"), chapEl = $("#chap"), dock = $("#dock");
+  function chapTick() {
+    var mid = window.innerHeight * .45, cur = 0;
+    chaps.forEach(function (c, i) { if (c.getBoundingClientRect().top < mid) cur = i; });
+    var html = "";
+    chaps.forEach(function (c, i) {
+      html += i === cur ? '<i class="cur"></i><span>' + c.getAttribute("data-chap") + "</span>" : "<i></i>";
+    });
+    if (chapEl) chapEl.innerHTML = html;
+    dock.classList.toggle("show", window.scrollY > window.innerHeight * .6);
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { readTick(); chapTick(); ticking = false; });
+  }, { passive: true });
+  readTick(); chapTick();
+
+  // seletor de distância
+  var D = {
+    "21": { w: "Sábado, 31 de julho de 2027", st: "04h30", who: "Quem vai fazer a primeira meia ou quer baixar o tempo.", c: "Quero correr os 21K" },
+    "42": { w: "Domingo, 1º de agosto de 2027", st: "04h00", who: "Quem quer fazer os 42 km num percurso plano.", c: "Quero correr os 42K" }
+  };
+  $$(".tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = b.getAttribute("data-d"), x = D[d];
+      $$(".tab").forEach(function (o) { o.setAttribute("aria-selected", o === b ? "true" : "false"); });
+      $(".pick").setAttribute("data-dist", d);
+      var rows = $(".rows"); rows.classList.add("swap");
+      setTimeout(function () {
+        $("#p-when").textContent = x.w; $("#p-start").textContent = x.st; $("#p-who").textContent = x.who;
+        rows.classList.remove("swap");
+      }, reduce ? 0 : 220);
+      $("#p-cta").firstChild.textContent = x.c + " ";
+      $$(".pick-art figure").forEach(function (f) { f.classList.toggle("off", f.getAttribute("data-for") !== d); });
+    });
+  });
+
+  // som do show
+  var v = $("#showVid"), sb = $("#soundBtn");
+  sb.addEventListener("click", function () { v.muted = !v.muted; if (!v.muted) v.play(); sb.textContent = v.muted ? "Ouvir o show" : "Silenciar"; });
+
+  // FAQ
+  $$(".q button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var q = b.parentNode, open = q.hasAttribute("data-open");
+      if (open) q.removeAttribute("data-open"); else q.setAttribute("data-open", "");
+      b.setAttribute("aria-expanded", open ? "false" : "true");
+    });
+  });
+
+  // depoimentos
+  var Q = [
+    ["Percurso maravilhoso, água gelada em todo o percurso, pós-prova animadíssimo.", "21K · Recife, PE"],
+    ["Organização impecável, percurso lindo, vibe da torcida sensacional.", "42K · Suzano, SP"],
+    ["O acolhimento e a organização. O abraço que a cidade deu nos atletas. Foi incrível.", "42K · Campina Grande, PB"],
+    ["Percurso plano, pontos de hidratação ótimos, praias lindas.", "42K · Ivinhema, MS"]
+  ];
+  var qi = 0, qd = $("#qdots"), qt;
+  function showQ(i) {
+    qi = i; $("#q-text").textContent = "“" + Q[i][0] + "”"; $("#q-who").textContent = Q[i][1];
+    $$("#qdots button").forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); });
+  }
+  Q.forEach(function (_, i) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Depoimento " + (i + 1));
+    b.addEventListener("click", function () { showQ(i); clearInterval(qt); }); qd.appendChild(b);
+  });
+  showQ(0); if (!reduce) qt = setInterval(function () { showQ((qi + 1) % Q.length); }, 6000);
+
+  // vitrine
+  var names = ["a medalha.", "o abraço.", "a festa."], ci = 0, cards = $$(".card"), ct;
+  function setCards(i) {
+    ci = (i + 3) % 3;
+    cards.forEach(function (c, k) { var pos = (k - ci + 3) % 3; c.setAttribute("data-pos", pos === 2 ? "-1" : String(pos)); });
+    $("#exName").textContent = names[ci];
+  }
+  cards.forEach(function (c, k) { c.addEventListener("click", function () { setCards(k); clearInterval(ct); }); });
+  setCards(0); if (!reduce) ct = setInterval(function () { setCards(ci + 1); }, 3200);
+
+  // ---------- animações ao rolar ----------
+  document.documentElement.classList.add("js");
+  var groups = [
+    ".sheet-in .eyebrow, .sheet-in .h-feat, .sheet-in .lead, .tabs, .rows .row, #p-cta",
+    ".pick-art",
+    ".xp .top > *", ".trio article",
+    ".proof > .eyebrow, .proof > .h-decl, .proof > .support", ".panel .prow", ".quote",
+    ".faq > .eyebrow, .faq > .h-feat", ".faq .q",
+    ".exhibit .line, .cards", ".final > *"
+  ];
+  groups.forEach(function (sel) {
+    $$(sel).forEach(function (el, i) { el.setAttribute("data-r", ""); el.style.setProperty("--i", i); });
+  });
+  // números do painel contam até o valor
+  function countUp(el) {
+    var txt = el.textContent, m = txt.match(/^(\d+)(.*)$/);
+    if (!m || reduce) return;
+    var alvoN = +m[1], suf = m[2], t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(alvoN * e) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var rio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      if (e.target.classList.contains("prow")) { var n = e.target.querySelector(".n"); if (n) countUp(n); }
+      rio.unobserve(e.target);
+    });
+  }, { threshold: .15, rootMargin: "0px 0px -8% 0px" });
+  $$("[data-r]").forEach(function (el) { rio.observe(el); });
+  // raias: observa o bloco em volta (o recorte esconde a própria faixa)
+  var raio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var s = e.target.__raia; s.classList.add("in"); raio.unobserve(e.target);
+    });
+  }, { threshold: .1 });
+  $$(".raias").forEach(function (s) { s.parentNode.__raia = s; raio.observe(s.parentNode); });
+
+  // foto da abertura: leve zoom-out conforme rola
+  var fimg = $("#frame img");
+  function stageTick() {
+    if (reduce) return;
+    var r = $("#frame").getBoundingClientRect(), vh = window.innerHeight;
+    var k = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+    fimg.style.transform = "scale(" + (1.14 - k * .14).toFixed(3) + ")";
+  }
+  window.addEventListener("scroll", function () { requestAnimationFrame(stageTick); }, { passive: true });
+  stageTick();
+
+  // contagem
+  var alvo = new Date(LARGADA_21K).getTime();
+  function tick() {
+    var ms = Math.max(0, alvo - Date.now());
+    $('[data-u="d"]').textContent = Math.floor(ms / 864e5);
+    $('[data-u="h"]').textContent = String(Math.floor(ms % 864e5 / 36e5)).padStart(2, "0");
+    $('[data-u="m"]').textContent = String(Math.floor(ms % 36e5 / 6e4)).padStart(2, "0");
+  }
+  tick(); setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>
