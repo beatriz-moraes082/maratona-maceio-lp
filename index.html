@@ -229,9 +229,9 @@ button{font:inherit;color:inherit}
 @media (max-width:900px){
   body{font-size:16px}
   .hero{padding-top:104px}
-  .hero h1 span{display:inline}
-  .hero h1 span b{display:inline;animation:none}
-  .hero h1{animation:up 1s var(--ease) both}
+  .hero h1{font-size:clamp(30px,10.5vw,72px);line-height:.95;animation:up 1s var(--ease) both}
+  .hero h1 span{display:block;overflow:visible;padding-bottom:0}
+  .hero h1 span b{display:inline;white-space:normal;animation:none}
   .stage{margin-top:48px}
   .frame{aspect-ratio:4/4.4}
   .cap{bottom:20px;height:58px;font-size:15px}
