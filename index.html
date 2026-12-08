@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Outfit:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* ID visual da Maratona de Maceió 2027 (cores medidas na logo) */
@@ -282,29 +282,88 @@ button{font:inherit;color:inherit}
   *{transition:none!important;scroll-behavior:auto!important}
   .read .w{color:var(--ivory)}
 }
+
+/* ===== referência Fixa · parte 1: topo em tela cheia + folha que sobe ===== */
+:root{--serif:"Instrument Serif",Georgia,"Times New Roman",serif}
+.hx{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;padding:0;display:flex;flex-direction:column;justify-content:center;background:#011d33;z-index:0}
+.hx .stage{position:absolute;inset:0;max-width:none;margin:0;padding:0;animation:none}
+.hx .frame{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.hx .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,29,51,.55) 0%,rgba(1,29,51,.12) 38%,rgba(1,29,51,.2) 62%,rgba(1,29,51,.78) 100%)}
+.hx .frame video{animation:fadeIn 1.6s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.pillnav{position:absolute;top:20px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:22px;height:52px;padding:0 6px 0 18px;border-radius:40px;background:rgba(248,244,238,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(248,244,238,.22)}
+.pillnav img{width:auto;height:30px}
+.pillnav a{display:grid;place-items:center;height:40px;padding:0 18px;border-radius:40px;background:var(--ivory);color:var(--ink);font:700 14px var(--body);text-decoration:none;transition:background .2s}
+.pillnav a:hover{background:#fff}
+.hx-in{position:relative;z-index:2;text-align:center;padding:0 var(--gx);will-change:transform,opacity}
+.hx h1{font:800 clamp(52px,8.4vw,140px)/.9 var(--disp);letter-spacing:-.02em;text-shadow:0 2px 30px rgba(1,29,51,.35)}
+.hx h1 em{font:italic 400 1.1em/.8 var(--serif);letter-spacing:-.01em;color:var(--areia)}
+.hx .support{margin:22px auto 0;max-width:460px;color:rgba(248,244,238,.88);font-size:17px}
+.hx-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 max(32px,var(--gx)) 32px;animation:up .9s .45s var(--ease) both}
+.hx-dates{color:rgba(248,244,238,.85);font-size:15px;line-height:1.5}
+.hx-dates b{display:inline-block;min-width:36px;color:#fff;font-family:var(--disp)}
+.hx .acts{margin:0;animation:none}
+.hx .hero-mute{position:static}
+main{position:relative;z-index:2;background:var(--ivory);border-radius:28px 28px 0 0;box-shadow:0 -24px 60px -10px rgba(1,29,51,.45)}
+.credit{position:relative;z-index:2;background:var(--ivory)}
+.dock{z-index:20}
+/* passagem em folha clara, com fotos dentro da frase */
+.read{background:transparent;color:var(--ink);padding:96px 0 64px}
+.read-grid{display:grid;grid-template-columns:160px 1fr;gap:32px;max-width:960px;margin:0 auto}
+.tagline{align-self:start;justify-self:start;margin-top:10px;padding:7px 12px;border-radius:8px;background:var(--sand);color:var(--ink-75);font:600 13px var(--body)}
+.read p{font:600 clamp(28px,3.5vw,46px)/1.18 var(--disp);letter-spacing:-.01em;text-align:left;max-width:none;margin:0}
+.read .w{color:rgba(11,43,58,.2)}
+.read .w.lit{color:var(--ink)}
+.read .w.hl.lit{color:var(--terracota)}
+.read .pill{background:#fff;border-radius:10px;padding:0 .2em;box-shadow:0 2px 10px rgba(11,43,58,.06);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.chip{display:inline-block;width:1.7em;height:.95em;vertical-align:-.08em;border-radius:12px;background:var(--img) center/cover;box-shadow:0 6px 18px -6px rgba(11,43,58,.35);opacity:0;transform:rotate(var(--rot,-3deg)) scale(.6);transition:transform .7s var(--ease),opacity .5s}
+.chip.c2{--rot:3deg}
+.chip.in{opacity:1;transform:rotate(var(--rot,-3deg)) scale(1)}
+.sheet{background:transparent}
+@media (max-width:900px){
+  .hx h1{font-size:clamp(34px,10.4vw,80px);line-height:.95;animation:none}
+  .hx h1 span{display:block}
+  .hx-foot{flex-direction:column;align-items:stretch;gap:14px;padding:0 var(--gx) 24px}
+  .hx-dates{text-align:center}
+  .hx .acts{flex-direction:column;align-items:stretch;gap:10px}
+  .hx .acts .btn{width:100%;justify-content:space-between}
+  .hx .acts .btn-ghost{justify-content:center}
+  .hx .hero-mute{position:static;order:-1;align-self:center;margin-bottom:6px}
+  .pillnav{top:14px;gap:14px;height:48px}
+  .pillnav img{height:26px}
+  main{border-radius:22px 22px 0 0}
+  .read{padding:64px 0 48px}
+  .read-grid{grid-template-columns:1fr;gap:18px}
+  .read p{font-size:clamp(26px,7.4vw,40px)}
+}
+@media (max-width:900px) and (max-height:700px){.hx .support{display:none}}
+@media (prefers-reduced-motion:reduce){.chip{opacity:1;transform:none}.hx-foot,.hx .frame video{animation:none}}
 </style>
 </head>
 <body>
 
-<div class="strip-bg"><div class="strip"><img src="fotos/mim-logo-branca.png" alt="Maratona de Maceió"><span>21K · 31 jul &nbsp;|&nbsp; 42K · 1º ago &nbsp;·&nbsp; 2027</span></div></div>
-
-<!-- 1. ABERTURA -->
-<header class="hero" id="inicio" data-chap="Início">
-  <div class="wrap">
-    <h1><span><b>Corra com o mar</b></span> <span><b>do seu lado.</b></span></h1>
-    <p class="support">21 ou 42 km pela orla de Maceió, com largada de madrugada. O 21K é no sábado, 31 de julho, e o 42K no domingo, 1º de agosto.</p>
+<!-- 1. ABERTURA (tela cheia, referência Fixa) -->
+<header class="hero hx" id="inicio" data-chap="Início">
+  <div class="stage" id="stage">
+    <div class="frame" id="frame">
+      <video id="heroVid" src="fotos/video-prova.mp4" poster="fotos/video-prova.jpg" autoplay muted loop playsinline aria-label="Vídeo da Maratona Internacional de Maceió: largada na orla, torcida, chegada e show"></video>
+    </div>
+  </div>
+  <nav class="pillnav" aria-label="Topo">
+    <img src="fotos/mim-logo-branca.png" alt="Maratona de Maceió">
+    <a class="js-checkout" href="#">Inscrever</a>
+  </nav>
+  <div class="hx-in" id="hxIn">
+    <h1><span><b>Corra com o mar</b></span> <span><b><em>do seu lado.</em></b></span></h1>
+    <p class="support">21 ou 42 km pela orla de Maceió, com largada de madrugada.</p>
+  </div>
+  <div class="hx-foot">
+    <p class="hx-dates"><b>21K</b> sábado, 31 de julho<br><b>42K</b> domingo, 1º de agosto</p>
     <div class="acts">
       <a class="btn btn-sol js-checkout" href="#">Garantir minha vaga <span class="ico"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6.5 1 11.5 6l-5 5-1-1L8.8 6.7H.5V5.3h8.3L5.5 2z"/></svg></span></a>
       <a class="btn btn-ghost" href="#distancia">Escolher distância <svg class="down" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6.7 .5v8.3L10 5.5l1 1-5 5-5-5 1-1 3.3 3.3V.5z"/></svg></a>
     </div>
-  </div>
-  <div class="stage" id="stage">
-    <div class="halo" aria-hidden="true"><img src="fotos/video-prova.jpg" alt=""></div>
-    <div class="frame" id="frame">
-      <video id="heroVid" src="fotos/video-prova.mp4" poster="fotos/video-prova.jpg" autoplay muted loop playsinline aria-label="Vídeo da Maratona Internacional de Maceió: largada na orla, torcida, chegada e show"></video>
-      <button class="mute hero-mute" id="heroSound" type="button">Ouvir o vídeo</button>
-      <a class="cap js-checkout" href="#">Inscrições abertas <i aria-hidden="true">→</i></a>
-    </div>
+    <button class="mute hero-mute" id="heroSound" type="button">Ouvir o vídeo</button>
   </div>
 </header>
 
@@ -313,7 +372,10 @@ button{font:inherit;color:inherit}
   <!-- 2. PASSAGEM -->
   <section class="read" data-chap="Percurso" aria-label="O percurso">
     <div class="wrap">
-      <p id="reading">São só 8 metros de elevação, num percurso com certificação internacional. A largada é de madrugada, antes do calor, e você corre <span class="hl">pela orla de Maceió.</span></p>
+      <div class="read-grid">
+        <span class="tagline">O percurso</span>
+        <p id="reading">São só 8 metros de elevação <i class="chip c1" style="--img:url(fotos/chip-orla.jpg)"></i> num percurso com <span class="pill">certificação internacional.</span> A largada é de madrugada <i class="chip c2" style="--img:url(fotos/chip-nascer.jpg)"></i> antes do calor, e você corre <span class="hl">pela orla de Maceió.</span> <i class="chip c3" style="--img:url(fotos/chip-mar.jpg)"></i></p>
+      </div>
     </div>
     <svg class="raias" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"></svg>
   </section>
@@ -489,11 +551,16 @@ button{font:inherit;color:inherit}
     });
   })(p);
   var words = $$("#reading .w");
+  var chips = $$("#reading .chip");
   function readTick() {
     var r = p.getBoundingClientRect(), vh = window.innerHeight;
     var prog = reduce ? 1 : Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
     var n = Math.round(prog * words.length);
     words.forEach(function (w, i) { w.classList.toggle("lit", i < n); });
+    chips.forEach(function (c) {
+      var prev = c.previousElementSibling;
+      c.classList.toggle("in", !prev || prev.classList.contains("lit") || !!prev.querySelector(".lit"));
+    });
   }
 
   // navegador de capítulos
@@ -630,8 +697,10 @@ button{font:inherit;color:inherit}
   function stageTick() {
     if (reduce || !fimg) return;
     var r = $("#frame").getBoundingClientRect(), vh = window.innerHeight;
-    var k = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-    fimg.style.transform = "scale(" + (1.14 - k * .14).toFixed(3) + ")";
+    var k = Math.min(1, Math.max(0, window.scrollY / vh));
+    fimg.style.transform = "scale(" + (1 + k * .08).toFixed(3) + ")";
+    var hi = $("#hxIn");
+    if (hi) { hi.style.transform = "translateY(" + (-k * 60).toFixed(1) + "px) scale(" + (1 - k * .06).toFixed(3) + ")"; hi.style.opacity = (1 - k * .9).toFixed(2); }
   }
   window.addEventListener("scroll", function () { requestAnimationFrame(stageTick); }, { passive: true });
   stageTick();
